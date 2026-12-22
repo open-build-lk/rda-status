@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import {
   MapContainer,
-  TileLayer,
   Polyline,
   Marker,
   Popup,
@@ -9,6 +8,7 @@ import {
 } from "react-leaflet";
 import { DivIcon, LatLngExpression } from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { BasemapTileLayer } from "./BasemapTileLayer";
 import { MapLegend } from "./MapLegend";
 import { IncidentPopupPhotos } from "./IncidentPopupPhotos";
 import { useRoadSegments, ProcessedRoadSegment } from "@/hooks/useRoadSegments";
@@ -219,13 +219,7 @@ export function DisasterMap() {
         {/* Map controller for programmatic panning */}
         <MapController />
 
-        {/* CartoDB Voyager - colorful, Google Maps-like */}
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-          subdomains="abcd"
-          maxZoom={20}
-        />
+        <BasemapTileLayer />
 
         {/* Road segment polylines */}
         {segments.map((seg) => {

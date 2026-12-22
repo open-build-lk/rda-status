@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import {
   MapContainer,
-  TileLayer,
   Marker,
   Popup,
   useMap,
 } from "react-leaflet";
 import { DivIcon, LatLngExpression } from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { BasemapTileLayer } from "./BasemapTileLayer";
 import { DAMAGE_ICONS } from "./DisasterMap";
 import { IncidentPopupPhotos } from "./IncidentPopupPhotos";
 import { Loader2 } from "lucide-react";
@@ -162,13 +162,7 @@ export function UnverifiedReportsMap({ onReportSelect, selectedReportId }: Unver
       >
         <MapController targetLocation={targetLocation} />
 
-        {/* CartoDB Voyager - colorful, Google Maps-like */}
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-          subdomains="abcd"
-          maxZoom={20}
-        />
+        <BasemapTileLayer />
 
         {/* Unverified report markers */}
         {reports.map((report) => {
