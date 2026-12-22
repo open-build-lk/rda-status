@@ -18,7 +18,7 @@ Road damage data is provided by the **Ministry of Transport, Highways and Urban 
 ## Tech Stack
 
 - **Frontend**: React 19, TypeScript, Vite, Tailwind CSS v4
-- **Maps**: Leaflet with OpenStreetMap (free, unlimited usage)
+- **Maps**: Leaflet with OpenStreetMap standard tiles (keyless; attribution required)
 - **Backend**: Hono on Cloudflare Workers
 - **Database**: Cloudflare D1 (SQLite) with Drizzle ORM
 - **Storage**: Cloudflare R2 for media files

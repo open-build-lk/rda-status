@@ -1,13 +1,13 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import {
   MapContainer,
-  TileLayer,
   Marker,
   useMap,
   useMapEvents,
 } from "react-leaflet";
 import { LatLng, DivIcon } from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { BasemapTileLayer } from "@/components/map/BasemapTileLayer";
 import { Search, MapPin, Loader2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -354,10 +354,7 @@ export function LocationPickerModal({
               className="h-full w-full"
               scrollWheelZoom={true}
             >
-              <TileLayer
-                attribution='&copy; <a href="https://carto.com/">CARTO</a>'
-                url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-              />
+              <BasemapTileLayer />
 
               <MapClickHandler onLocationSelect={handleLocationSelect} />
               <MapController center={mapCenter} zoom={mapZoom} />
