@@ -163,6 +163,7 @@ PRODUCTION_URL=https://your-domain.com
 ENVIRONMENT=development
 MAILGUN_API_KEY=<for email>
 GOOGLE_MAPS_API_KEY=<for road snapping>
+carto_api_key=<optional CARTO Voyager basemap key>
 ```
 
 ### Frontend (.env)

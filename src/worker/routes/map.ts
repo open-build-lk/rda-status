@@ -263,6 +263,20 @@ mapRoutes.get("/incidents", async (c) => {
   return c.json(reportsWithLocation);
 });
 
+function readCartoApiKey(env: Env): string | null {
+  const bindings = env as Env & { carto_api_key?: string };
+  const key = bindings.carto_api_key?.trim();
+  return key || null;
+}
+
+// GET /api/v1/map/basemap-config - Public basemap key for client-side CARTO tiles.
+// The key is required in the browser because Leaflet requests tiles directly.
+// When unset, the frontend falls back to keyless OpenStreetMap tiles.
+mapRoutes.get("/basemap-config", (c) => {
+  c.header("Cache-Control", "no-store");
+  return c.json({ cartoApiKey: readCartoApiKey(c.env) });
+});
+
 // GET /api/v1/map/last-updated - Get timestamp of most recently updated verified report
 mapRoutes.get("/last-updated", async (c) => {
   const db = createDb(c.env.DB);
