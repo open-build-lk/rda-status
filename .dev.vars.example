@@ -12,3 +12,7 @@ MAILGUN_API_KEY=your-mailgun-api-key
 
 # Google Maps
 GOOGLE_MAPS_API_KEY=your-google-maps-api-key-here
+
+# CARTO Voyager basemap tiles (optional). Exact name: carto_api_key
+# Leave empty to fall back to keyless OpenStreetMap tiles.
+carto_api_key=

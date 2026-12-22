@@ -32,6 +32,7 @@ PRODUCTION_URL=https://your-domain.com
 ENVIRONMENT=development
 MAILGUN_API_KEY=      # Optional, for email
 GOOGLE_MAPS_API_KEY=  # For road snapping
+carto_api_key=        # Optional CARTO Voyager basemap key; OSM tiles are used when empty
 ```
 
 Configure `.env` (frontend):
