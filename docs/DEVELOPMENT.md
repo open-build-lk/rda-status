@@ -32,7 +32,8 @@ PRODUCTION_URL=https://your-domain.com
 ENVIRONMENT=development
 MAILGUN_API_KEY=      # Optional, for email
 GOOGLE_MAPS_API_KEY=  # For road snapping
-carto_api_key=        # Optional CARTO Voyager basemap key; OSM tiles are used when empty
+CARTO_API_KEY=        # Optional CARTO Voyager basemap key; carto_api_key is also accepted
+                      # OSM tiles are used when both names are empty
 ```
 
 Configure `.env` (frontend):
@@ -262,3 +263,5 @@ bun run db:migrate
 ### Map not loading
 - Check `GOOGLE_MAPS_API_KEY` in both `.dev.vars` and `.env`
 - Verify API key has Maps JavaScript API enabled
+- CARTO Voyager tiles need `CARTO_API_KEY` or `carto_api_key` on the Worker. `GET /api/v1/map/basemap-config` returns the key when either name is set. Empty values are ignored.
+- `wrangler.json` sets `keep_vars: true` so a dashboard plaintext `CARTO_API_KEY` is not deleted on deploy. Encrypted secrets are kept either way. Do not put the key value in the repo.
