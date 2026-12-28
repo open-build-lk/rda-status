@@ -5,6 +5,7 @@ import { createDb } from "../db";
 import { damageReports, roadSegments, organizations } from "../db/schema";
 import { eq, and, desc, or, sql } from "drizzle-orm";
 import { snapToRoads, calculateMidpoint } from "../services/roadsService";
+import { readCartoApiKey } from "../../shared/cartoApiKey";
 
 const mapRoutes = new Hono<{ Bindings: Env }>();
 
@@ -263,18 +264,15 @@ mapRoutes.get("/incidents", async (c) => {
   return c.json(reportsWithLocation);
 });
 
-function readCartoApiKey(env: Env): string | null {
-  const bindings = env as Env & { carto_api_key?: string };
-  const key = bindings.carto_api_key?.trim();
-  return key || null;
-}
-
 // GET /api/v1/map/basemap-config - Public basemap key for client-side CARTO tiles.
 // The key is required in the browser because Leaflet requests tiles directly.
-// When unset, the frontend falls back to keyless OpenStreetMap tiles.
+// Accepts CARTO_API_KEY or carto_api_key. When both are unset, the frontend
+// falls back to keyless OpenStreetMap tiles.
 mapRoutes.get("/basemap-config", (c) => {
   c.header("Cache-Control", "no-store");
-  return c.json({ cartoApiKey: readCartoApiKey(c.env) });
+  return c.json({
+    cartoApiKey: readCartoApiKey(c.env as unknown as Record<string, unknown>),
+  });
 });
 
 // GET /api/v1/map/last-updated - Get timestamp of most recently updated verified report

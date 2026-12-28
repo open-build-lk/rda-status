@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 import { TileLayer } from "react-leaflet";
 
 /**
- * CARTO Voyager when `carto_api_key` is available, otherwise keyless
+ * CARTO Voyager when a CARTO API key is available, otherwise keyless
  * OpenStreetMap standard tiles.
  *
  * The key is read from:
  * 1. Worker runtime config at GET /api/v1/map/basemap-config
- *    (Cloudflare secret/var or local `.dev.vars`)
- * 2. Build-time `__CARTO_API_KEY__`, inlined when `carto_api_key` is set
+ *    (Cloudflare secret/var `CARTO_API_KEY` or `carto_api_key`, or local `.dev.vars`)
+ * 2. Build-time `__CARTO_API_KEY__`, inlined when either name is set
  *    in the Workers Builds / Vite build environment
  *
  * The app's light/dark UI theme does not switch basemap styles.
